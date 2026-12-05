@@ -1,0 +1,68 @@
+name: Update SEC EDGAR Financial Data
+
+on:
+  schedule:
+    # Run weekdays after U.S. market close (22:30 UTC)
+    - cron: "30 22 * * 1-5"
+  workflow_dispatch:
+
+concurrency:
+  group: edgar-financial-screener-etl
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify SEC Fair Access User-Agent variable
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then
+            echo "ERROR: Configure repository variable SEC_USER_AGENT (e.g. 'OrgName/1.0 (contact@your-domain.tld)') per SEC Fair Access policy." >&2
+            exit 1
+          fi
+
+      - name: Run offline unit tests
+        run: python -X utf8 -m unittest discover -s tests -v
+
+      - name: Fetch latest SEC EDGAR XBRL facts into staging directory
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: |
+          rm -rf data_staging
+          python -X utf8 scripts/fetch_edgar.py --out-dir data_staging
+
+      - name: Validate staged dataset against previous baseline
+        id: qc
+        run: |
+          python -X utf8 scripts/check_data.py \
+            --current data_staging/summary.json \
+            --previous data/summary.json \
+            --out data_staging/data_check.json \
+            --fail-on-block
+
+      - name: Atomically publish validated dataset
+        if: steps.qc.outputs.blocked != 'true'
+        run: |
+          rm -rf data
+          mv data_staging data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): update SEC EDGAR XBRL financials ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi

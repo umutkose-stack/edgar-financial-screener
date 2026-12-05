@@ -1,0 +1,22 @@
+[
+  {"ticker": "AAPL", "cik": "0000320193", "name": "Apple Inc.", "sector": "Technology"},
+  {"ticker": "MSFT", "cik": "0000789019", "name": "Microsoft Corp.", "sector": "Technology"},
+  {"ticker": "NVDA", "cik": "0001045810", "name": "NVIDIA Corp.", "sector": "Technology"},
+  {"ticker": "GOOGL", "cik": "0001652044", "name": "Alphabet Inc.", "sector": "Technology"},
+  {"ticker": "META", "cik": "0001326801", "name": "Meta Platforms Inc.", "sector": "Technology"},
+  {"ticker": "JNJ", "cik": "0000200406", "name": "Johnson & Johnson", "sector": "Healthcare"},
+  {"ticker": "LLY", "cik": "0000059478", "name": "Eli Lilly and Co.", "sector": "Healthcare"},
+  {"ticker": "UNH", "cik": "0000731766", "name": "UnitedHealth Group Inc.", "sector": "Healthcare"},
+  {"ticker": "ABBV", "cik": "0001551152", "name": "AbbVie Inc.", "sector": "Healthcare"},
+  {"ticker": "AMZN", "cik": "0001018724", "name": "Amazon.com Inc.", "sector": "Consumer & Retail"},
+  {"ticker": "WMT", "cik": "0000104169", "name": "Walmart Inc.", "sector": "Consumer & Retail"},
+  {"ticker": "COST", "cik": "0000909832", "name": "Costco Wholesale Corp.", "sector": "Consumer & Retail"},
+  {"ticker": "PG", "cik": "0000080424", "name": "Procter & Gamble Co.", "sector": "Consumer & Retail"},
+  {"ticker": "KO", "cik": "0000021344", "name": "The Coca-Cola Co.", "sector": "Consumer & Retail"},
+  {"ticker": "CAT", "cik": "0000018230", "name": "Caterpillar Inc.", "sector": "Industrials & Energy"},
+  {"ticker": "HON", "cik": "0000773840", "name": "Honeywell International Inc.", "sector": "Industrials & Energy"},
+  {"ticker": "XOM", "cik": "0000034088", "name": "Exxon Mobil Corp.", "sector": "Industrials & Energy"},
+  {"ticker": "CVX", "cik": "0000093410", "name": "Chevron Corp.", "sector": "Industrials & Energy"},
+  {"ticker": "V", "cik": "0001403161", "name": "Visa Inc.", "sector": "Payments & FinTech"},
+  {"ticker": "MA", "cik": "0001141391", "name": "Mastercard Inc.", "sector": "Payments & FinTech"}
+]

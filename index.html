@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDGAR Financial Screener — Public SEC XBRL Analytics</title>
+<style>
+:root{
+  --bg:#EEF0F4; --surface:#F8F9FB; --ink:#222D3D; --muted:#566274; --accent:#835D29; --on-accent:#FFFFFF;
+  --rule:rgba(34,45,61,.15); --rule-strong:rgba(34,45,61,.38); --hover:rgba(34,45,61,.045);
+  --pos:#1D6A43; --neg:#A3352D; --warn:#9B6215;
+  --bar1:#2B3E56; --bar2:#835D29; --bar3:#2E7D60;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","Consolas",monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#141A23; --surface:#1B2330; --ink:#E4E8EF; --muted:#9BA6B7; --accent:#D4A96E; --on-accent:#141A23;
+  --rule:rgba(228,232,239,.13); --rule-strong:rgba(228,232,239,.34); --hover:rgba(228,232,239,.05);
+  --pos:#77C996; --neg:#F0968C; --warn:#E3B56D;
+  --bar1:#8BA6C9; --bar2:#D4A96E; --bar3:#77C996;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 18px 64px}
+.num,td.n,th.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pos{color:var(--pos)}
+.neg{color:var(--neg)}
+.muted{color:var(--muted)}
+
+/* Top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.logo{font:600 24px/1 var(--serif);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.logo b{color:var(--accent);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--rule-strong);border-radius:999px;color:var(--muted)}
+.pill.pass{border-color:var(--pos);color:var(--pos)}
+.pill.warn{border-color:var(--warn);color:var(--warn)}
+.pill.blocked{border-color:var(--neg);color:var(--neg)}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{font:500 12.5px/1 var(--sans);color:var(--ink);background:transparent;border:1px solid var(--rule-strong);border-radius:6px;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{opacity:.9}
+
+/* Hero & summary strip */
+.hero{border-top:1.5px solid var(--ink);padding:20px 0 18px;display:grid;grid-template-columns:1.45fr 1fr;gap:20px;align-items:end}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+.eyebrow{font:600 11px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.hero h1{font:400 clamp(26px,3.6vw,40px)/1.12 var(--serif);letter-spacing:-.015em;margin:0}
+.hero p{margin:10px 0 0;color:var(--muted);max-width:62ch;font-size:14px}
+.kpi-strip{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi-mini{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.kpi-mini .k{font:600 10.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.kpi-mini .v{font:600 22px/1.2 var(--mono);margin-top:4px;color:var(--ink)}
+.kpi-mini .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* Section headers */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1.5px solid var(--ink);padding:14px 0 10px;margin-top:22px}
+.sec-head .t{font:600 11px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.sec-head .r{font-size:12.5px;color:var(--muted)}
+
+/* Quality banner */
+.qc-banner{background:var(--surface);border:1px solid var(--rule-strong);border-left:4px solid var(--pos);border-radius:6px;padding:10px 14px;font-size:13px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.qc-banner.warn{border-left-color:var(--warn)}
+.qc-banner.blocked{border-left-color:var(--neg)}
+
+/* Screener panel */
+.panel{background:var(--surface);border:1px solid var(--rule-strong);border-radius:8px;overflow:hidden}
+.controls{padding:14px 16px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:12px}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.ctrl-row label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+input,select{font:13.5px/1.2 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--rule-strong);border-radius:6px;padding:7px 10px;outline:none}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(131,93,41,.2)}
+#search{width:220px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font:500 12px/1 var(--sans);color:var(--ink);background:transparent;border:1px solid var(--rule-strong);border-radius:999px;padding:6px 11px;cursor:pointer}
+.chip:hover{background:var(--hover)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.custom-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frow{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--rule-strong);border-radius:6px;padding:4px 6px}
+.frow select,.frow input{border:0;background:transparent;padding:3px 4px;font-size:12.5px}
+.frow input{width:68px;font-family:var(--mono)}
+.frow .rm{border:0;background:none;color:var(--muted);cursor:pointer;font-size:15px;padding:0 4px}
+.frow .rm:hover{color:var(--neg)}
+
+/* Table */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap}
+th{font:600 11px/1.25 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface);cursor:pointer;user-select:none;border-bottom:1px solid var(--rule-strong)}
+th.n,td.n{text-align:right}
+th.sorted{color:var(--accent)}
+tbody tr{cursor:pointer;transition:background .1s}
+tbody tr:hover{background:var(--hover)}
+tbody tr.sel{background:rgba(131,93,41,.11)}
+.sym{font:600 13.5px/1.2 var(--mono);color:var(--ink)}
+.cname{font-size:12px;color:var(--muted);display:block;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.sec-tag{font-size:11.5px;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:2px 6px}
+.proxy-dot{color:var(--accent);font-weight:700;margin-left:2px;cursor:help}
+
+/* Deep dive */
+.detail-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-top:14px}
+@media(max-width:960px){.detail-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--rule-strong);border-radius:8px;padding:16px}
+.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.detail-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.detail-title h2{margin:0;font:600 22px/1.15 var(--serif)}
+.detail-title .tk{font:600 14px/1 var(--mono);color:var(--accent);background:rgba(131,93,41,.12);padding:4px 8px;border-radius:4px}
+.detail-meta{font-size:12.5px;color:var(--muted);margin-top:4px}
+.metric-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:14px 0}
+@media(max-width:900px){.metric-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.metric-grid{grid-template-columns:repeat(2,1fr)}}
+.mbox{background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:10px 11px}
+.mbox .k{font:600 10px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mbox .v{font:600 17px/1.25 var(--mono);margin-top:4px}
+.mbox .sub{font-size:11px;color:var(--muted);margin-top:2px}
+
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.chart-head h3,.peers-head h3{margin:0;font:600 12px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.swatch{width:10px;height:10px;border-radius:2px;display:inline-block}
+.svg-wrap{width:100%;overflow-x:auto}
+svg.chart{width:100%;height:245px;display:block}
+
+/* Peers */
+.peer-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.peer-card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.peer-card:hover{border-color:var(--accent);background:var(--hover)}
+.peer-score{font:600 13px/1 var(--mono);color:var(--pos);background:rgba(29,106,67,.12);padding:4px 7px;border-radius:4px}
+.bs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+.tab-bar{display:inline-flex;border:1px solid var(--rule-strong);border-radius:6px;overflow:hidden}
+.tab-bar button{border:0;background:transparent;color:var(--ink);padding:6px 12px;font:500 12px/1 var(--sans);cursor:pointer}
+.tab-bar button.on{background:var(--ink);color:var(--bg)}
+
+footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--rule);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <a class="logo" href="#">EDGAR <b>Financial Screener</b></a>
+      <span class="pill" id="source-pill">SEC XBRL · Public Filings</span>
+      <span class="pill" id="qc-pill">QC: Loading…</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="btn-csv" type="button">Export Filtered CSV</button>
+      <button class="btn" id="btn-theme" type="button">Dark Mode</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Automated XBRL ETL · Zero-Server Static Analytics</p>
+      <h1>U.S. Corporate Fundamentals Straight from Official SEC Filings</h1>
+      <p>
+        Built on publicly available U.S. SEC EDGAR XBRL Company Facts (<code>10-K</code> &amp; <code>10-Q</code>).
+        Features multi-tag US-GAAP normalization, YTD/Q4 de-cumulation, period-aligned TTM cash-flow &amp; margin ratios,
+        z-score peer similarity, and staging-validated CI data quality gates.
+      </p>
+    </div>
+    <div class="kpi-strip">
+      <div class="kpi-mini"><div class="k">Tracked Universe</div><div class="v" id="stat-count">—</div><div class="s" id="stat-updated">Awaiting dataset</div></div>
+      <div class="kpi-mini"><div class="k">Combined TTM Revenue</div><div class="v" id="stat-rev">—</div><div class="s">Visible filtered companies</div></div>
+      <div class="kpi-mini"><div class="k">Median Operating Margin</div><div class="v" id="stat-opm">—</div><div class="s">Trailing 12 months</div></div>
+      <div class="kpi-mini"><div class="k">Median FCF Margin</div><div class="v" id="stat-fcfm">—</div><div class="s">Operating CF minus CapEx</div></div>
+    </div>
+  </section>
+
+  <div class="sec-head">
+    <span class="t">01 / Fundamental Screener</span>
+    <span class="r" id="row-count">Loading SEC dataset…</span>
+  </div>
+
+  <div class="qc-banner" id="qc-banner">
+    <span id="qc-text">Checking latest CI data quality report…</span>
+    <span class="num muted" id="qc-time"></span>
+  </div>
+
+  <div class="panel">
+    <div class="controls">
+      <div class="ctrl-row">
+        <label>Search
+          <input id="search" type="search" placeholder="Ticker or company (e.g. NVDA)">
+        </label>
+        <label>Sector
+          <select id="sector">
+            <option value="">All Sectors</option>
+          </select>
+        </label>
+        <div class="presets" id="presets">
+          <button class="chip on" data-preset="all" type="button">All Companies</button>
+          <button class="chip" data-preset="quality" type="button">Quality Compounders</button>
+          <button class="chip" data-preset="cashflow" type="button">Cash Flow Leaders</button>
+          <button class="chip" data-preset="growth" type="button">High Growth</button>
+          <button class="chip" data-preset="fortress" type="button">Low Leverage</button>
+        </div>
+        <button class="btn" id="btn-add-filter" type="button">+ Metric Filter</button>
+      </div>
+      <div class="custom-filters" id="custom-filters"></div>
+    </div>
+
+    <div class="tablewrap">
+      <table id="screener-tbl">
+        <thead>
+          <tr>
+            <th data-k="ticker">Company</th>
+            <th data-k="sector">Sector</th>
+            <th data-k="last_period">Last Period</th>
+            <th class="n" data-k="revenue_ttm">TTM Rev ($B)</th>
+            <th class="n" data-k="rev_growth_yoy">YoY Growth</th>
+            <th class="n" data-k="op_margin">Op Margin</th>
+            <th class="n" data-k="net_margin">Net Margin</th>
+            <th class="n" data-k="fcf_margin">FCF Margin</th>
+            <th class="n" data-k="roe">ROE</th>
+            <th class="n" data-k="debt_to_equity">LT Debt / Eq</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <span class="t">02 / Company Deep Dive &amp; Peer Similarity</span>
+    <span class="r">Click any row above or peer card below to inspect quarterly XBRL history</span>
+  </div>
+
+  <div id="detail-section">
+    <div class="card">
+      <div class="detail-head">
+        <div>
+          <div class="detail-title">
+            <span class="tk" id="d-ticker">—</span>
+            <h2 id="d-name">Select a company</h2>
+            <span class="sec-tag" id="d-sector">—</span>
+          </div>
+          <div class="detail-meta" id="d-meta">SEC Filing Metadata</div>
+        </div>
+        <div class="top-actions">
+          <a class="btn primary" id="d-sec-link" href="https://www.sec.gov/edgar/searchedgar/companysearch" target="_blank" rel="noopener noreferrer">Official SEC Filings ↗</a>
+        </div>
+      </div>
+
+      <div class="metric-grid" id="d-metrics"></div>
+
+      <div class="detail-grid">
+        <div class="card" style="padding:14px">
+          <div class="chart-head">
+            <h3>Quarterly Revenue vs. Net Income ($B)</h3>
+            <div class="legend">
+              <span><i class="swatch" style="background:var(--bar1)"></i>Revenue</span>
+              <span><i class="swatch" style="background:var(--bar2)"></i>Net Income</span>
+              <span><i class="swatch" style="background:var(--bar3)"></i>Free Cash Flow</span>
+            </div>
+          </div>
+          <div class="svg-wrap" id="d-chart"></div>
+        </div>
+
+        <div class="card" style="padding:14px">
+          <div class="peers-head">
+            <h3>Most Similar Fundamentals (Z-Score Cosine)</h3>
+          </div>
+          <div class="peer-list" id="d-peers"></div>
+          <div class="bs-grid" id="d-bs"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="chart-head">
+          <h3>Normalized XBRL Financial History ($ Billions)</h3>
+          <div class="tab-bar">
+            <button class="on" id="tab-q" type="button">Quarterly (12Q)</button>
+            <button id="tab-a" type="button">Annual (10-K)</button>
+          </div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Period End</th>
+                <th>Form</th>
+                <th class="n">Revenue</th>
+                <th class="n">Op Income</th>
+                <th class="n">Net Income</th>
+                <th class="n">Operating CF</th>
+                <th class="n">CapEx</th>
+                <th class="n">Free Cash Flow</th>
+              </tr>
+            </thead>
+            <tbody id="d-history-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Data source: U.S. SEC EDGAR XBRL Company Facts API (publicly available SEC corporate filings).</span>
+    <span>Educational &amp; engineering demonstration — not investment advice.</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const METRIC_DEFS = [
+    { key: "op_margin", label: "Op Margin (%)" },
+    { key: "net_margin", label: "Net Margin (%)" },
+    { key: "fcf_margin", label: "FCF Margin (%)" },
+    { key: "roe", label: "ROE (%)" },
+    { key: "rev_growth_yoy", label: "YoY Growth (%)" },
+    { key: "debt_to_equity", label: "Debt / Equity" },
+    { key: "revenue_ttm_b", label: "TTM Revenue ($B)" },
+  ];
+
+  const PRESETS = {
+    all: [],
+    quality: [
+      { key: "op_margin", op: ">=", val: 25 },
+      { key: "roe", op: ">=", val: 20 },
+    ],
+    cashflow: [
+      { key: "fcf_margin", op: ">=", val: 20 },
+    ],
+    growth: [
+      { key: "rev_growth_yoy", op: ">=", val: 12 },
+    ],
+    fortress: [
+      { key: "debt_to_equity", op: "<=", val: 1.0 },
+      { key: "op_margin", op: ">=", val: 15 },
+    ],
+  };
+
+  let allCompanies = [];
+  let filteredCompanies = [];
+  let sortKey = "revenue_ttm";
+  let sortDir = -1;
+  let activePreset = "all";
+  let filters = [];
+  let selectedTicker = null;
+  let selectSeq = 0;
+  let historyMode = "quarters";
+  const detailCache = new Map();
+  const FALLBACK_SEC_URL = "https://www.sec.gov/edgar/searchedgar/companysearch";
+
+  const $ = (id) => document.getElementById(id);
+
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function fmtBillions(v) {
+    if (v === null || v === undefined || !Number.isFinite(v)) return "—";
+    const b = v / 1e9;
+    return (b < 0 ? "-$" : "$") + Math.abs(b).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "B";
+  }
+
+  function fmtPct(v, signed = false) {
+    if (v === null || v === undefined || !Number.isFinite(v)) return "—";
+    const sign = signed && v > 0 ? "+" : "";
+    return `${sign}${v.toFixed(1)}%`;
+  }
+
+  function fmtNum(v) {
+    if (v === null || v === undefined || !Number.isFinite(v)) return "—";
+    return v.toFixed(2) + "x";
+  }
+
+  function median(nums) {
+    const arr = nums.filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
+    if (!arr.length) return null;
+    const mid = Math.floor(arr.length / 2);
+    return arr.length % 2 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
+  }
+
+  function metricVal(c, key) {
+    if (key === "revenue_ttm_b") return Number.isFinite(c.revenue_ttm) ? c.revenue_ttm / 1e9 : null;
+    return c[key];
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    $("btn-theme").textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+    try { localStorage.setItem("edgar_theme", theme); } catch {}
+  }
+
+  function renderFilters() {
+    const wrap = $("custom-filters");
+    wrap.innerHTML = filters.map((f, idx) => `
+      <span class="frow" data-idx="${idx}">
+        <select class="f-key">
+          ${METRIC_DEFS.map((m) => `<option value="${m.key}" ${m.key === f.key ? "selected" : ""}>${esc(m.label)}</option>`).join("")}
+        </select>
+        <select class="f-op">
+          <option value=">=" ${f.op === ">=" ? "selected" : ""}>&ge;</option>
+          <option value="<=" ${f.op === "<=" ? "selected" : ""}>&le;</option>
+        </select>
+        <input class="f-val" type="number" step="any" value="${esc(f.val)}">
+        <button class="rm" type="button" title="Remove filter">&times;</button>
+      </span>
+    `).join("");
+
+    wrap.querySelectorAll(".frow").forEach((el) => {
+      const idx = Number(el.dataset.idx);
+      el.querySelector(".f-key").addEventListener("change", (e) => { filters[idx].key = e.target.value; activePreset = ""; updatePresetUI(); applyAndRender(); });
+      el.querySelector(".f-op").addEventListener("change", (e) => { filters[idx].op = e.target.value; activePreset = ""; updatePresetUI(); applyAndRender(); });
+      el.querySelector(".f-val").addEventListener("input", (e) => { filters[idx].val = parseFloat(e.target.value); activePreset = ""; updatePresetUI(); applyAndRender(); });
+      el.querySelector(".rm").addEventListener("click", () => { filters.splice(idx, 1); activePreset = filters.length ? "" : "all"; updatePresetUI(); renderFilters(); applyAndRender(); });
+    });
+  }
+
+  function updatePresetUI() {
+    $("presets").querySelectorAll(".chip").forEach((btn) => {
+      btn.classList.toggle("on", btn.dataset.preset === activePreset);
+    });
+  }
+
+  function applyAndRender() {
+    const q = $("search").value.trim().toLowerCase();
+    const sec = $("sector").value;
+
+    filteredCompanies = allCompanies.filter((c) => {
+      const tk = (c.ticker || "").toLowerCase();
+      const nm = (c.name || "").toLowerCase();
+      if (q && !tk.includes(q) && !nm.includes(q)) return false;
+      if (sec && c.sector !== sec) return false;
+      for (const f of filters) {
+        if (!Number.isFinite(f.val)) continue;
+        const v = metricVal(c, f.key);
+        if (!Number.isFinite(v)) return false;
+        if (f.op === ">=" && !(v >= f.val)) return false;
+        if (f.op === "<=" && !(v <= f.val)) return false;
+      }
+      return true;
+    });
+
+    filteredCompanies.sort((a, b) => {
+      const av = a[sortKey];
+      const bv = b[sortKey];
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      if (typeof av === "string") return av.localeCompare(bv) * sortDir;
+      return (av - bv) * sortDir;
+    });
+
+    // Update KPI strip
+    const totalRev = filteredCompanies.reduce((s, c) => s + (Number.isFinite(c.revenue_ttm) ? c.revenue_ttm : 0), 0);
+    const medOp = median(filteredCompanies.map((c) => c.op_margin));
+    const medFcf = median(filteredCompanies.map((c) => c.fcf_margin));
+    $("stat-count").textContent = `${filteredCompanies.length} / ${allCompanies.length}`;
+    $("stat-rev").textContent = fmtBillions(totalRev);
+    $("stat-opm").textContent = fmtPct(medOp);
+    $("stat-fcfm").textContent = fmtPct(medFcf);
+    $("row-count").textContent = `Showing ${filteredCompanies.length} of ${allCompanies.length} SEC EDGAR filers`;
+
+    // Update header sort indicators
+    document.querySelectorAll("#screener-tbl th").forEach((th) => {
+      th.classList.toggle("sorted", th.dataset.k === sortKey);
+    });
+
+    const tbody = $("tbody");
+    if (!filteredCompanies.length) {
+      tbody.innerHTML = `<tr><td colspan="10" class="muted" style="text-align:center;padding:24px">No companies match the active filter criteria.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filteredCompanies.map((c) => {
+      const growthCls = c.rev_growth_yoy > 0 ? "pos" : (c.rev_growth_yoy < 0 ? "neg" : "");
+      const opCls = c.op_margin >= 25 ? "pos" : (c.op_margin < 0 ? "neg" : "");
+      const fcfCls = c.fcf_margin >= 20 ? "pos" : (c.fcf_margin < 0 ? "neg" : "");
+      const proxyMark = c.operating_income_proxy ? `<span class="proxy-dot" title="Pre-tax income used as operating income proxy">*</span>` : "";
+      return `
+        <tr data-ticker="${esc(c.ticker)}" class="${c.ticker === selectedTicker ? "sel" : ""}">
+          <td><span class="sym">${esc(c.ticker)}</span><span class="cname">${esc(c.name)}</span></td>
+          <td><span class="sec-tag">${esc(c.sector)}</span></td>
+          <td class="num">${esc(c.last_period || "—")} <span class="muted" style="font-size:11px">(${esc(c.ttm_basis)})</span></td>
+          <td class="n">${esc(fmtBillions(c.revenue_ttm))}</td>
+          <td class="n ${growthCls}">${esc(fmtPct(c.rev_growth_yoy, true))}</td>
+          <td class="n ${opCls}">${esc(fmtPct(c.op_margin))}${proxyMark}</td>
+          <td class="n">${esc(fmtPct(c.net_margin))}</td>
+          <td class="n ${fcfCls}">${esc(fmtPct(c.fcf_margin))}</td>
+          <td class="n">${esc(fmtPct(c.roe))}</td>
+          <td class="n">${esc(fmtNum(c.debt_to_equity))}</td>
+        </tr>
+      `;
+    }).join("");
+
+    tbody.querySelectorAll("tr[data-ticker]").forEach((tr) => {
+      tr.addEventListener("click", () => selectCompany(tr.dataset.ticker));
+    });
+  }
+
+  function renderSvgChart(quarters) {
+    const el = $("d-chart");
+    const rows = (quarters || []).slice(-10);
+    if (!rows.length) {
+      el.innerHTML = `<p class="muted">No quarterly XBRL series available.</p>`;
+      return;
+    }
+    const W = 720, H = 245, padL = 56, padR = 16, padT = 18, padB = 38;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const vals = [];
+    rows.forEach((r) => {
+      if (Number.isFinite(r.revenue)) vals.push(r.revenue / 1e9);
+      if (Number.isFinite(r.net_income)) vals.push(r.net_income / 1e9);
+      if (Number.isFinite(r.free_cash_flow)) vals.push(r.free_cash_flow / 1e9);
+    });
+    const maxV = Math.max(0.01, ...vals) * 1.12;
+    const minV = Math.min(0, ...vals) * 1.12;
+    const span = maxV - minV || 1;
+    const yOf = (v) => padT + ((maxV - v) / span) * plotH;
+    const yZero = yOf(0);
+    const tickDecimals = maxV < 10 ? 1 : 0;
+
+    // Grid lines
+    let grid = "";
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) {
+      const val = minV + (span * i) / ticks;
+      const y = yOf(val);
+      grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--rule)" stroke-dasharray="${Math.abs(val) < 1e-6 ? "" : "3,3"}" />`;
+      grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">$${val.toFixed(tickDecimals)}B</text>`;
+    }
+
+    const groupW = plotW / rows.length;
+    const barW = Math.max(6, Math.min(18, groupW * 0.24));
+    let bars = "";
+    rows.forEach((r, idx) => {
+      const cx = padL + idx * groupW + groupW / 2;
+      const series = [
+        { v: r.revenue, color: "var(--bar1)", dx: -barW * 1.05, label: "Revenue" },
+        { v: r.net_income, color: "var(--bar2)", dx: 0, label: "Net Income" },
+        { v: r.free_cash_flow, color: "var(--bar3)", dx: barW * 1.05, label: "Free Cash Flow" },
+      ];
+      series.forEach((s) => {
+        if (!Number.isFinite(s.v) || s.v === 0) return;
+        const b = s.v / 1e9;
+        const yVal = yOf(b);
+        const top = Math.min(yZero, yVal);
+        const h = Math.max(1.5, Math.abs(yZero - yVal));
+        const x = cx + s.dx - barW / 2;
+        bars += `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${s.color}" opacity="0.92"><title>${esc(r.period)} ${s.label}: ${esc(fmtBillions(s.v))}</title></rect>`;
+      });
+      const shortP = r.period.replace(/^20/, "'");
+      bars += `<text x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">${esc(shortP)}${r.derived ? "*" : ""}</text>`;
+    });
+
+    el.innerHTML = `
+      <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Quarterly financial bar chart">
+        ${grid}
+        <line x1="${padL}" y1="${yZero.toFixed(1)}" x2="${W - padR}" y2="${yZero.toFixed(1)}" stroke="var(--rule-strong)" />
+        ${bars}
+      </svg>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">* Derived standalone quarter (e.g. Q4 = 10-K annual minus 9M YTD).</div>
+    `;
+  }
+
+  function renderHistoryTable(detail) {
+    const rows = historyMode === "quarters" ? [...(detail.quarters || [])].reverse() : [...(detail.annuals || [])].reverse();
+    const tbody = $("d-history-body");
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="9" class="muted" style="text-align:center;padding:18px">No records available.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = rows.map((r) => `
+      <tr>
+        <td class="num"><strong>${esc(r.period || r.fiscal_year)}</strong>${r.derived ? ' <span class="muted" title="De-cumulated from YTD/10-K">*</span>' : ""}</td>
+        <td class="num muted">${esc(r.end)}</td>
+        <td class="num">${esc(r.form)}</td>
+        <td class="n">${esc(fmtBillions(r.revenue))}</td>
+        <td class="n">${esc(fmtBillions(r.operating_income))}</td>
+        <td class="n">${esc(fmtBillions(r.net_income))}</td>
+        <td class="n">${esc(fmtBillions(r.operating_cf))}</td>
+        <td class="n">${esc(fmtBillions(r.capex))}</td>
+        <td class="n ${Number.isFinite(r.free_cash_flow) ? (r.free_cash_flow >= 0 ? "pos" : "neg") : ""}">${esc(fmtBillions(r.free_cash_flow))}</td>
+      </tr>
+    `).join("");
+  }
+
+  function renderDetail(detail) {
+    $("d-ticker").textContent = detail.ticker;
+    $("d-name").textContent = detail.name;
+    $("d-sector").textContent = detail.sector;
+    $("d-meta").textContent = `CIK ${detail.cik} · SEC Entity: ${detail.sec_entity_name} · Latest Filing: ${detail.last_form || "—"} (${detail.last_filed || "—"}, Period End ${detail.last_period_end || "—"})`;
+
+    const secLink = $("d-sec-link");
+    secLink.href = (typeof detail.sec_url === "string" && detail.sec_url.startsWith("https://www.sec.gov/"))
+      ? detail.sec_url
+      : FALLBACK_SEC_URL;
+
+    const roeSub = detail.roe_basis === "ending_equity" ? "Ending equity" : (detail.roe_basis === "avg_equity" ? "Avg equity" : `Basis: ${detail.ttm_basis}`);
+    const metrics = [
+      { k: "TTM Revenue", v: fmtBillions(detail.revenue_ttm), sub: `YoY ${fmtPct(detail.rev_growth_yoy, true)}` },
+      { k: "Operating Margin", v: fmtPct(detail.op_margin), sub: detail.operating_income_proxy ? "Pre-tax proxy*" : fmtBillions(detail.operating_income_ttm) },
+      { k: "Net Margin", v: fmtPct(detail.net_margin), sub: fmtBillions(detail.net_income_ttm) },
+      { k: "Free Cash Flow", v: fmtBillions(detail.fcf_ttm), sub: `FCF Margin ${fmtPct(detail.fcf_margin)}` },
+      { k: "Return on Equity", v: fmtPct(detail.roe), sub: roeSub },
+      { k: "LT Debt / Equity", v: fmtNum(detail.debt_to_equity), sub: `Cash/Debt ${fmtNum(detail.cash_to_debt)}` },
+    ];
+    $("d-metrics").innerHTML = metrics.map((m) => `
+      <div class="mbox">
+        <div class="k">${esc(m.k)}</div>
+        <div class="v">${esc(m.v)}</div>
+        <div class="sub">${esc(m.sub)}</div>
+      </div>
+    `).join("");
+
+    renderSvgChart(detail.quarters);
+
+    const peers = detail.peers || [];
+    $("d-peers").innerHTML = peers.length ? peers.map((p) => `
+      <button class="peer-card" type="button" data-peer="${esc(p.ticker)}">
+        <div>
+          <span class="sym">${esc(p.ticker)}</span> <span class="muted" style="font-size:12.5px">${esc(p.name)}</span>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px">${esc(p.sector)}</div>
+        </div>
+        <span class="peer-score">${(p.score * 100).toFixed(0)}% match</span>
+      </button>
+    `).join("") : `<p class="muted" style="font-size:13px">Peer similarity requires >= 4 overlapping ratios.</p>`;
+
+    $("d-peers").querySelectorAll("[data-peer]").forEach((btn) => {
+      btn.addEventListener("click", () => selectCompany(btn.dataset.peer));
+    });
+
+    $("d-bs").innerHTML = [
+      { k: "Total Assets", v: fmtBillions(detail.assets) },
+      { k: "Stockholders' Equity", v: fmtBillions(detail.equity) },
+      { k: "Cash & Equivalents", v: fmtBillions(detail.cash) },
+      { k: "Long-Term Debt", v: fmtBillions(detail.long_term_debt) },
+    ].map((b) => `<div class="mbox"><div class="k">${esc(b.k)}</div><div class="v" style="font-size:15px">${esc(b.v)}</div></div>`).join("");
+
+    renderHistoryTable(detail);
+  }
+
+  async function selectCompany(ticker) {
+    const reqSeq = ++selectSeq;
+    selectedTicker = ticker;
+    $("d-sec-link").href = FALLBACK_SEC_URL;
+    document.querySelectorAll("#tbody tr").forEach((tr) => {
+      tr.classList.toggle("sel", tr.dataset.ticker === ticker);
+    });
+    if (detailCache.has(ticker)) {
+      renderDetail(detailCache.get(ticker));
+      return;
+    }
+    try {
+      const resp = await fetch(`data/companies/${encodeURIComponent(ticker)}.json`);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const detail = await resp.json();
+      detailCache.set(ticker, detail);
+      if (reqSeq !== selectSeq || selectedTicker !== ticker) return;
+      renderDetail(detail);
+    } catch (err) {
+      if (reqSeq !== selectSeq) return;
+      $("d-meta").textContent = `Could not load detail JSON for ${ticker}: ${err.message}`;
+    }
+  }
+
+  function exportFilteredCsv() {
+    const cols = ["ticker", "name", "sector", "last_period", "last_period_end", "revenue_ttm", "rev_growth_yoy", "op_margin", "net_margin", "fcf_margin", "roe", "debt_to_equity"];
+    const safeCell = (v) => {
+      if (v === null || v === undefined) return "";
+      if (typeof v === "string") {
+        let s = v.replace(/\r\n|\r|\n/g, " ");
+        if (/^\s*[=+\-@]|^\t/.test(s)) s = "'" + s;
+        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      }
+      return String(v);
+    };
+    const lines = [cols.join(","), ...filteredCompanies.map((c) => cols.map((k) => safeCell(c[k])).join(","))];
+    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "edgar_screener_filtered.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  async function init() {
+    const params = new URLSearchParams(location.search);
+    const savedTheme = params.get("theme") || (() => { try { return localStorage.getItem("edgar_theme"); } catch { return null; } })();
+    applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+    $("btn-theme").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+    $("btn-csv").addEventListener("click", exportFilteredCsv);
+    $("search").addEventListener("input", applyAndRender);
+    $("sector").addEventListener("change", applyAndRender);
+
+    $("presets").querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activePreset = btn.dataset.preset;
+        filters = (PRESETS[activePreset] || []).map((f) => ({ ...f }));
+        updatePresetUI();
+        renderFilters();
+        applyAndRender();
+      });
+    });
+
+    $("btn-add-filter").addEventListener("click", () => {
+      filters.push({ key: "op_margin", op: ">=", val: 20 });
+      activePreset = "";
+      updatePresetUI();
+      renderFilters();
+      applyAndRender();
+    });
+
+    document.querySelectorAll("#screener-tbl th[data-k]").forEach((th) => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.k;
+        if (sortKey === k) sortDir *= -1;
+        else { sortKey = k; sortDir = (k === "ticker" || k === "sector" || k === "last_period") ? 1 : -1; }
+        applyAndRender();
+      });
+    });
+
+    $("tab-q").addEventListener("click", () => {
+      historyMode = "quarters";
+      $("tab-q").classList.add("on");
+      $("tab-a").classList.remove("on");
+      if (selectedTicker && detailCache.has(selectedTicker)) renderHistoryTable(detailCache.get(selectedTicker));
+    });
+    $("tab-a").addEventListener("click", () => {
+      historyMode = "annuals";
+      $("tab-a").classList.add("on");
+      $("tab-q").classList.remove("on");
+      if (selectedTicker && detailCache.has(selectedTicker)) renderHistoryTable(detailCache.get(selectedTicker));
+    });
+
+    try {
+      const [sumResp, qcResp] = await Promise.all([
+        fetch("data/summary.json"),
+        fetch("data/data_check.json").catch(() => null),
+      ]);
+      if (!sumResp.ok) throw new Error(`HTTP ${sumResp.status}`);
+      const summary = await sumResp.json();
+      allCompanies = summary.companies || [];
+
+      const genDate = (summary.generated_at || "").slice(0, 10);
+      $("stat-updated").textContent = genDate ? `Updated ${genDate} UTC` : "SEC EDGAR XBRL";
+
+      // Populate sectors
+      const sectors = [...new Set(allCompanies.map((c) => c.sector))].sort();
+      $("sector").innerHTML = `<option value="">All Sectors (${allCompanies.length})</option>` +
+        sectors.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+
+      if (qcResp && qcResp.ok) {
+        const qc = await qcResp.json();
+        const st = ["pass", "warn", "blocked"].includes(qc.status) ? qc.status : "warn";
+        $("qc-pill").className = `pill ${st}`;
+        $("qc-pill").textContent = `QC: ${st.toUpperCase()}`;
+        $("qc-banner").className = `qc-banner ${st}`;
+        const warnCount = (qc.warnings || []).length;
+        const blockCount = (qc.blocks || []).length;
+        $("qc-text").textContent = st === "pass"
+          ? `Automated Quality Gate PASSED — ${qc.stats?.company_count ?? allCompanies.length} SEC filers verified, 0 blocking anomalies, 0 warnings.`
+          : `Quality Gate ${st.toUpperCase()} — ${blockCount} block(s), ${warnCount} warning(s).`;
+        $("qc-time").textContent = qc.checked_at ? `Verified ${qc.checked_at.replace("T", " ").replace("+00:00", " UTC")}` : "";
+      } else {
+        $("qc-pill").className = "pill warn";
+        $("qc-pill").textContent = "QC: N/A";
+        $("qc-banner").className = "qc-banner warn";
+        $("qc-text").textContent = "Data quality report (data/data_check.json) was not found alongside summary.json.";
+      }
+
+      applyAndRender();
+      const initialTicker = params.get("ticker")?.toUpperCase();
+      const target = allCompanies.find((c) => c.ticker === initialTicker)?.ticker || filteredCompanies[0]?.ticker;
+      if (target) await selectCompany(target);
+      if (params.get("view") === "detail") {
+        document.querySelector(".hero").style.display = "none";
+        document.querySelector(".qc-banner").style.display = "none";
+        document.querySelector(".panel").style.display = "none";
+        document.querySelectorAll(".sec-head")[0].style.display = "none";
+      }
+    } catch (err) {
+      $("qc-pill").className = "pill blocked";
+      $("qc-pill").textContent = "QC: OFFLINE";
+      $("qc-text").textContent = `Unable to load data/summary.json (${err.message}). Serve via local HTTP server (python -m http.server 8000).`;
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-12-05T13:08:16+00:00",
+  "status": "pass",
+  "blocks": [],
+  "warnings": [],
+  "notes": [
+    "LLY: Pre-tax income used as operating income proxy (no OperatingIncomeLoss XBRL tag).",
+    "XOM: Pre-tax income used as operating income proxy (no OperatingIncomeLoss XBRL tag).",
+    "CVX: Pre-tax income used as operating income proxy (no OperatingIncomeLoss XBRL tag).",
+    "Initial baseline run \u2014 no previous published dataset to compare against."
+  ],
+  "stats": {
+    "company_count": 20,
+    "failed_count": 0,
+    "warning_count": 0,
+    "block_count": 0
+  }
+}

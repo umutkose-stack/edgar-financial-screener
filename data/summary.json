@@ -1,0 +1,1028 @@
+{
+  "generated_at": "2026-12-05T13:07:17+00:00",
+  "source": "U.S. SEC EDGAR XBRL Company Facts API (Public SEC Filings)",
+  "company_count": 20,
+  "failed": [],
+  "companies": [
+    {
+      "ticker": "AAPL",
+      "cik": "0000320193",
+      "name": "Apple Inc.",
+      "sec_entity_name": "Apple Inc.",
+      "sector": "Technology",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-26",
+      "last_filed": "2026-11-03",
+      "last_form": "10-K",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 478834000000.0,
+      "operating_income_ttm": 158063000000.0,
+      "net_income_ttm": 132175000000.0,
+      "ocf_ttm": 145097000000.0,
+      "fcf_ttm": 136056000000.0,
+      "op_margin": 33.01,
+      "net_margin": 27.6,
+      "fcf_margin": 28.41,
+      "roe": 142.26,
+      "rev_growth_yoy": 15.06,
+      "debt_to_equity": 0.61,
+      "cash_to_debt": 0.53,
+      "assets": 404548000000.0,
+      "equity": 112093000000.0,
+      "cash": 36305000000.0,
+      "long_term_debt": 68208000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0000320193",
+      "peers": [
+        {
+          "ticker": "MA",
+          "name": "Mastercard Inc.",
+          "sector": "Payments & FinTech",
+          "score": 0.74
+        },
+        {
+          "ticker": "ABBV",
+          "name": "AbbVie Inc.",
+          "sector": "Healthcare",
+          "score": 0.709
+        },
+        {
+          "ticker": "V",
+          "name": "Visa Inc.",
+          "sector": "Payments & FinTech",
+          "score": 0.425
+        }
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "name": "Microsoft Corp.",
+      "sec_entity_name": "MICROSOFT CORP",
+      "sector": "Technology",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-30",
+      "last_filed": "2026-10-28",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 346445000000.0,
+      "operating_income_ttm": 163191000000.0,
+      "net_income_ttm": 142631000000.0,
+      "ocf_ttm": 195878000000.0,
+      "fcf_ttm": 59957000000.0,
+      "op_margin": 47.1,
+      "net_margin": 41.17,
+      "fcf_margin": 17.31,
+      "roe": 34.22,
+      "rev_growth_yoy": 17.91,
+      "debt_to_equity": 0.07,
+      "cash_to_debt": 0.65,
+      "assets": 779403000000.0,
+      "equity": 470509000000.0,
+      "cash": 20281000000.0,
+      "long_term_debt": 31090000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0000789019",
+      "peers": [
+        {
+          "ticker": "GOOGL",
+          "name": "Alphabet Inc.",
+          "sector": "Technology",
+          "score": 0.718
+        },
+        {
+          "ticker": "META",
+          "name": "Meta Platforms Inc.",
+          "sector": "Technology",
+          "score": 0.666
+        },
+        {
+          "ticker": "V",
+          "name": "Visa Inc.",
+          "sector": "Payments & FinTech",
+          "score": 0.627
+        }
+      ]
+    },
+    {
+      "ticker": "NVDA",
+      "cik": "0001045810",
+      "name": "NVIDIA Corp.",
+      "sec_entity_name": "NVIDIA CORP",
+      "sector": "Technology",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-07-26",
+      "last_filed": "2026-08-26",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 302969000000.0,
+      "operating_income_ttm": 197579000000.0,
+      "net_income_ttm": 192879000000.0,
+      "ocf_ttm": 134360000000.0,
+      "fcf_ttm": 127006000000.0,
+      "op_margin": 65.21,
+      "net_margin": 63.66,
+      "fcf_margin": 41.92,
+      "roe": 117.21,
+      "rev_growth_yoy": 83.38,
+      "debt_to_equity": 0.14,
+      "cash_to_debt": 0.69,
+      "assets": 320272000000.0,
+      "equity": 228984000000.0,
+      "cash": 22443000000.0,
+      "long_term_debt": 32366000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0001045810",
+      "peers": [
+        {
+          "ticker": "LLY",
+          "name": "Eli Lilly and Co.",
+          "sector": "Healthcare",
+          "score": 0.792
+        },
+        {
+          "ticker": "V",
+          "name": "Visa Inc.",
+          "sector": "Payments & FinTech",
+          "score": 0.661
+        },
+        {
+          "ticker": "MSFT",
+          "name": "Microsoft Corp.",
+          "sector": "Technology",
+          "score": 0.501
+        }
+      ]
+    },
+    {
+      "ticker": "GOOGL",
+      "cik": "0001652044",
+      "name": "Alphabet Inc.",
+      "sec_entity_name": "Alphabet Inc.",
+      "sector": "Technology",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-30",
+      "last_filed": "2026-10-29",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 471098000000.0,
+      "operating_income_ttm": 156976000000.0,
+      "net_income_ttm": 235694000000.0,
+      "ocf_ttm": 179551000000.0,
+      "fcf_ttm": 19747000000.0,
+      "op_margin": 33.32,
+      "net_margin": 50.03,
+      "fcf_margin": 4.19,
+      "roe": 44.29,
+      "rev_growth_yoy": 22.21,
+      "debt_to_equity": 0.18,
+      "cash_to_debt": 0.45,
+      "assets": 1003312000000.0,
+      "equity": 677549000000.0,
+      "cash": 56334000000.0,
+      "long_term_debt": 125102000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0001652044",
+      "peers": [
+        {
+          "ticker": "META",
+          "name": "Meta Platforms Inc.",
+          "sector": "Technology",
+          "score": 0.772
+        },
+        {
+          "ticker": "MSFT",
+          "name": "Microsoft Corp.",
+          "sector": "Technology",
+          "score": 0.718
+        },
+        {
+          "ticker": "NVDA",
+          "name": "NVIDIA Corp.",
+          "sector": "Technology",
+          "score": 0.321
+        }
+      ]
+    },
+    {
+      "ticker": "META",
+      "cik": "0001326801",
+      "name": "Meta Platforms Inc.",
+      "sec_entity_name": "Meta Platforms, Inc.",
+      "sector": "Technology",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-30",
+      "last_filed": "2026-10-22",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 241606000000.0,
+      "operating_income_ttm": 79380000000.0,
+      "net_income_ttm": 75249000000.0,
+      "ocf_ttm": 133087000000.0,
+      "fcf_ttm": 28649000000.0,
+      "op_margin": 32.86,
+      "net_margin": 31.15,
+      "fcf_margin": 11.86,
+      "roe": 32.26,
+      "rev_growth_yoy": 27.53,
+      "debt_to_equity": 0.3,
+      "cash_to_debt": 0.14,
+      "assets": 478836000000.0,
+      "equity": 272386000000.0,
+      "cash": 11222000000.0,
+      "long_term_debt": 80922000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0001326801",
+      "peers": [
+        {
+          "ticker": "GOOGL",
+          "name": "Alphabet Inc.",
+          "sector": "Technology",
+          "score": 0.772
+        },
+        {
+          "ticker": "MSFT",
+          "name": "Microsoft Corp.",
+          "sector": "Technology",
+          "score": 0.666
+        },
+        {
+          "ticker": "HON",
+          "name": "Honeywell International Inc.",
+          "sector": "Industrials & Energy",
+          "score": 0.505
+        }
+      ]
+    },
+    {
+      "ticker": "JNJ",
+      "cik": "0000200406",
+      "name": "Johnson & Johnson",
+      "sec_entity_name": "Johnson & Johnson",
+      "sector": "Healthcare",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-27",
+      "last_filed": "2026-10-21",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 99335000000.0,
+      "operating_income_ttm": null,
+      "net_income_ttm": 16095000000.0,
+      "ocf_ttm": 26159000000.0,
+      "fcf_ttm": 20590000000.0,
+      "op_margin": null,
+      "net_margin": 16.2,
+      "fcf_margin": 20.73,
+      "roe": 20.02,
+      "rev_growth_yoy": 7.8,
+      "debt_to_equity": 0.44,
+      "cash_to_debt": 0.47,
+      "assets": 197425000000.0,
+      "equity": 81529000000.0,
+      "cash": 16910000000.0,
+      "long_term_debt": 35799000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0000200406",
+      "peers": [
+        {
+          "ticker": "PG",
+          "name": "Procter & Gamble Co.",
+          "sector": "Consumer & Retail",
+          "score": 0.936
+        },
+        {
+          "ticker": "XOM",
+          "name": "Exxon Mobil Corp.",
+          "sector": "Industrials & Energy",
+          "score": 0.805
+        },
+        {
+          "ticker": "UNH",
+          "name": "UnitedHealth Group Inc.",
+          "sector": "Healthcare",
+          "score": 0.712
+        }
+      ]
+    },
+    {
+      "ticker": "LLY",
+      "cik": "0000059478",
+      "name": "Eli Lilly and Co.",
+      "sec_entity_name": "ELI LILLY AND COMPANY",
+      "sector": "Healthcare",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-30",
+      "last_filed": "2026-10-29",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": true,
+      "revenue_ttm": 86462000000.0,
+      "operating_income_ttm": 34769000000.0,
+      "net_income_ttm": 27580000000.0,
+      "ocf_ttm": 30645000000.0,
+      "fcf_ttm": 19661000000.0,
+      "op_margin": 40.21,
+      "net_margin": 31.9,
+      "fcf_margin": 22.74,
+      "roe": 86.1,
+      "rev_growth_yoy": 45.51,
+      "debt_to_equity": 1.17,
+      "cash_to_debt": 0.1,
+      "assets": 148072000000.0,
+      "equity": 40271000000.0,
+      "cash": 4885000000.0,
+      "long_term_debt": 46986000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0000059478",
+      "peers": [
+        {
+          "ticker": "NVDA",
+          "name": "NVIDIA Corp.",
+          "sector": "Technology",
+          "score": 0.792
+        },
+        {
+          "ticker": "MA",
+          "name": "Mastercard Inc.",
+          "sector": "Payments & FinTech",
+          "score": 0.62
+        },
+        {
+          "ticker": "V",
+          "name": "Visa Inc.",
+          "sector": "Payments & FinTech",
+          "score": 0.354
+        }
+      ]
+    },
+    {
+      "ticker": "UNH",
+      "cik": "0000731766",
+      "name": "UnitedHealth Group Inc.",
+      "sec_entity_name": "UnitedHealth Group Incorporated",
+      "sector": "Healthcare",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-30",
+      "last_filed": "2026-11-03",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 449662000000.0,
+      "operating_income_ttm": 23924000000.0,
+      "net_income_ttm": 15884000000.0,
+      "ocf_ttm": 26195000000.0,
+      "fcf_ttm": 22826000000.0,
+      "op_margin": 5.32,
+      "net_margin": 3.53,
+      "fcf_margin": 5.08,
+      "roe": 15.44,
+      "rev_growth_yoy": 3.33,
+      "debt_to_equity": 0.66,
+      "cash_to_debt": 0.38,
+      "assets": 312782000000.0,
+      "equity": 104129000000.0,
+      "cash": 25845000000.0,
+      "long_term_debt": 68714000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0000731766",
+      "peers": [
+        {
+          "ticker": "WMT",
+          "name": "Walmart Inc.",
+          "sector": "Consumer & Retail",
+          "score": 0.983
+        },
+        {
+          "ticker": "COST",
+          "name": "Costco Wholesale Corp.",
+          "sector": "Consumer & Retail",
+          "score": 0.927
+        },
+        {
+          "ticker": "XOM",
+          "name": "Exxon Mobil Corp.",
+          "sector": "Industrials & Energy",
+          "score": 0.919
+        }
+      ]
+    },
+    {
+      "ticker": "ABBV",
+      "cik": "0001551152",
+      "name": "AbbVie Inc.",
+      "sec_entity_name": "AbbVie Inc.",
+      "sector": "Healthcare",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-30",
+      "last_filed": "2026-11-03",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": null,
+      "operating_income_proxy": false,
+      "revenue_ttm": 66014000000.0,
+      "operating_income_ttm": 21233000000.0,
+      "net_income_ttm": 10342000000.0,
+      "ocf_ttm": 20089000000.0,
+      "fcf_ttm": 18872000000.0,
+      "op_margin": 32.16,
+      "net_margin": 15.67,
+      "fcf_margin": 28.59,
+      "roe": null,
+      "rev_growth_yoy": 10.68,
+      "debt_to_equity": null,
+      "cash_to_debt": 0.15,
+      "assets": 147680000000.0,
+      "equity": -4583000000.0,
+      "cash": 10774000000.0,
+      "long_term_debt": 72230000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0001551152",
+      "peers": [
+        {
+          "ticker": "AAPL",
+          "name": "Apple Inc.",
+          "sector": "Technology",
+          "score": 0.709
+        },
+        {
+          "ticker": "KO",
+          "name": "The Coca-Cola Co.",
+          "sector": "Consumer & Retail",
+          "score": 0.695
+        },
+        {
+          "ticker": "PG",
+          "name": "Procter & Gamble Co.",
+          "sector": "Consumer & Retail",
+          "score": 0.504
+        }
+      ]
+    },
+    {
+      "ticker": "AMZN",
+      "cik": "0001018724",
+      "name": "Amazon.com Inc.",
+      "sec_entity_name": "AMAZON.COM, INC.",
+      "sector": "Consumer & Retail",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-30",
+      "last_filed": "2026-10-30",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 797455000000.0,
+      "operating_income_ttm": 104366000000.0,
+      "net_income_ttm": 134779000000.0,
+      "ocf_ttm": 168300000000.0,
+      "fcf_ttm": -46892000000.0,
+      "op_margin": 13.09,
+      "net_margin": 16.9,
+      "fcf_margin": -5.88,
+      "roe": 27.42,
+      "rev_growth_yoy": 15.35,
+      "debt_to_equity": 0.28,
+      "cash_to_debt": 0.32,
+      "assets": 1243390000000.0,
+      "equity": 613601000000.0,
+      "cash": 55783000000.0,
+      "long_term_debt": 173125000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0001018724",
+      "peers": [
+        {
+          "ticker": "COST",
+          "name": "Costco Wholesale Corp.",
+          "sector": "Consumer & Retail",
+          "score": 0.862
+        },
+        {
+          "ticker": "WMT",
+          "name": "Walmart Inc.",
+          "sector": "Consumer & Retail",
+          "score": 0.861
+        },
+        {
+          "ticker": "UNH",
+          "name": "UnitedHealth Group Inc.",
+          "sector": "Healthcare",
+          "score": 0.785
+        }
+      ]
+    },
+    {
+      "ticker": "WMT",
+      "cik": "0000104169",
+      "name": "Walmart Inc.",
+      "sec_entity_name": "Walmart Inc.",
+      "sector": "Consumer & Retail",
+      "last_period": "2026-Q4",
+      "last_period_end": "2026-10-31",
+      "last_filed": "2026-11-30",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 737454000000.0,
+      "operating_income_ttm": 33354000000.0,
+      "net_income_ttm": 20878000000.0,
+      "ocf_ttm": 43549000000.0,
+      "fcf_ttm": 12913000000.0,
+      "op_margin": 4.52,
+      "net_margin": 2.83,
+      "fcf_margin": 1.75,
+      "roe": 21.27,
+      "rev_growth_yoy": 5.91,
+      "debt_to_equity": 0.42,
+      "cash_to_debt": 0.32,
+      "assets": 311615000000.0,
+      "equity": 100223000000.0,
+      "cash": 13432000000.0,
+      "long_term_debt": 41962000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0000104169",
+      "peers": [
+        {
+          "ticker": "UNH",
+          "name": "UnitedHealth Group Inc.",
+          "sector": "Healthcare",
+          "score": 0.983
+        },
+        {
+          "ticker": "COST",
+          "name": "Costco Wholesale Corp.",
+          "sector": "Consumer & Retail",
+          "score": 0.977
+        },
+        {
+          "ticker": "XOM",
+          "name": "Exxon Mobil Corp.",
+          "sector": "Industrials & Energy",
+          "score": 0.93
+        }
+      ]
+    },
+    {
+      "ticker": "COST",
+      "cik": "0000909832",
+      "name": "Costco Wholesale Corp.",
+      "sec_entity_name": "COSTCO WHOLESALE CORP /NEW",
+      "sector": "Consumer & Retail",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-08-30",
+      "last_filed": "2026-10-07",
+      "last_form": "10-K",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 303154000000.0,
+      "operating_income_ttm": 11685000000.0,
+      "net_income_ttm": 9226000000.0,
+      "ocf_ttm": 15817000000.0,
+      "fcf_ttm": 9382000000.0,
+      "op_margin": 3.85,
+      "net_margin": 3.04,
+      "fcf_margin": 3.09,
+      "roe": 28.4,
+      "rev_growth_yoy": 10.14,
+      "debt_to_equity": 0.11,
+      "cash_to_debt": 5.16,
+      "assets": 89045000000.0,
+      "equity": 35803000000.0,
+      "cash": 20207000000.0,
+      "long_term_debt": 3914000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0000909832",
+      "peers": [
+        {
+          "ticker": "WMT",
+          "name": "Walmart Inc.",
+          "sector": "Consumer & Retail",
+          "score": 0.977
+        },
+        {
+          "ticker": "UNH",
+          "name": "UnitedHealth Group Inc.",
+          "sector": "Healthcare",
+          "score": 0.927
+        },
+        {
+          "ticker": "XOM",
+          "name": "Exxon Mobil Corp.",
+          "sector": "Industrials & Energy",
+          "score": 0.911
+        }
+      ]
+    },
+    {
+      "ticker": "PG",
+      "cik": "0000080424",
+      "name": "Procter & Gamble Co.",
+      "sec_entity_name": "PROCTER & GAMBLE Co",
+      "sector": "Consumer & Retail",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-30",
+      "last_filed": "2026-10-22",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 87923000000.0,
+      "operating_income_ttm": 19829000000.0,
+      "net_income_ttm": 16027000000.0,
+      "ocf_ttm": 19915000000.0,
+      "fcf_ttm": 15340000000.0,
+      "op_margin": 22.55,
+      "net_margin": 18.23,
+      "fcf_margin": 17.45,
+      "roe": 29.44,
+      "rev_growth_yoy": 3.52,
+      "debt_to_equity": 0.4,
+      "cash_to_debt": null,
+      "assets": 133132000000.0,
+      "equity": 55337000000.0,
+      "cash": null,
+      "long_term_debt": 21897000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0000080424",
+      "peers": [
+        {
+          "ticker": "JNJ",
+          "name": "Johnson & Johnson",
+          "sector": "Healthcare",
+          "score": 0.936
+        },
+        {
+          "ticker": "XOM",
+          "name": "Exxon Mobil Corp.",
+          "sector": "Industrials & Energy",
+          "score": 0.912
+        },
+        {
+          "ticker": "UNH",
+          "name": "UnitedHealth Group Inc.",
+          "sector": "Healthcare",
+          "score": 0.772
+        }
+      ]
+    },
+    {
+      "ticker": "KO",
+      "cik": "0000021344",
+      "name": "The Coca-Cola Co.",
+      "sec_entity_name": "COCA COLA CO",
+      "sector": "Consumer & Retail",
+      "last_period": "2026-Q4",
+      "last_period_end": "2026-10-02",
+      "last_filed": "2026-10-28",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 51054000000.0,
+      "operating_income_ttm": 15337000000.0,
+      "net_income_ttm": 14629000000.0,
+      "ocf_ttm": 16227000000.0,
+      "fcf_ttm": 14282000000.0,
+      "op_margin": 30.04,
+      "net_margin": 28.65,
+      "fcf_margin": 27.97,
+      "roe": 41.42,
+      "rev_growth_yoy": 7.11,
+      "debt_to_equity": 0.98,
+      "cash_to_debt": 0.37,
+      "assets": 107950000000.0,
+      "equity": 37372000000.0,
+      "cash": 13454000000.0,
+      "long_term_debt": 36623000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0000021344",
+      "peers": [
+        {
+          "ticker": "ABBV",
+          "name": "AbbVie Inc.",
+          "sector": "Healthcare",
+          "score": 0.695
+        },
+        {
+          "ticker": "V",
+          "name": "Visa Inc.",
+          "sector": "Payments & FinTech",
+          "score": 0.544
+        },
+        {
+          "ticker": "MA",
+          "name": "Mastercard Inc.",
+          "sector": "Payments & FinTech",
+          "score": 0.437
+        }
+      ]
+    },
+    {
+      "ticker": "CAT",
+      "cik": "0000018230",
+      "name": "Caterpillar Inc.",
+      "sec_entity_name": "CATERPILLAR INC",
+      "sector": "Industrials & Energy",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-30",
+      "last_filed": "2026-11-04",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 77773000000.0,
+      "operating_income_ttm": 14254000000.0,
+      "net_income_ttm": 11828000000.0,
+      "ocf_ttm": 14184000000.0,
+      "fcf_ttm": 11274000000.0,
+      "op_margin": 18.33,
+      "net_margin": 15.21,
+      "fcf_margin": 14.5,
+      "roe": 56.14,
+      "rev_growth_yoy": 20.26,
+      "debt_to_equity": null,
+      "cash_to_debt": null,
+      "assets": 106843000000.0,
+      "equity": 21482000000.0,
+      "cash": 7929000000.0,
+      "long_term_debt": null,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0000018230",
+      "peers": [
+        {
+          "ticker": "COST",
+          "name": "Costco Wholesale Corp.",
+          "sector": "Consumer & Retail",
+          "score": 0.907
+        },
+        {
+          "ticker": "WMT",
+          "name": "Walmart Inc.",
+          "sector": "Consumer & Retail",
+          "score": 0.857
+        },
+        {
+          "ticker": "UNH",
+          "name": "UnitedHealth Group Inc.",
+          "sector": "Healthcare",
+          "score": 0.826
+        }
+      ]
+    },
+    {
+      "ticker": "HON",
+      "cik": "0000773840",
+      "name": "Honeywell International Inc.",
+      "sec_entity_name": "Honeywell International Inc",
+      "sector": "Industrials & Energy",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-30",
+      "last_filed": "2026-10-22",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 46595000000.0,
+      "operating_income_ttm": 10995000000.0,
+      "net_income_ttm": 7052000000.0,
+      "ocf_ttm": 1947000000.0,
+      "fcf_ttm": 967000000.0,
+      "op_margin": 23.6,
+      "net_margin": 15.13,
+      "fcf_margin": 2.08,
+      "roe": 35.12,
+      "rev_growth_yoy": 44.06,
+      "debt_to_equity": 0.63,
+      "cash_to_debt": 0.4,
+      "assets": 53098000000.0,
+      "equity": 22417000000.0,
+      "cash": 5694000000.0,
+      "long_term_debt": 14169000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0000773840",
+      "peers": [
+        {
+          "ticker": "AMZN",
+          "name": "Amazon.com Inc.",
+          "sector": "Consumer & Retail",
+          "score": 0.575
+        },
+        {
+          "ticker": "CVX",
+          "name": "Chevron Corp.",
+          "sector": "Industrials & Energy",
+          "score": 0.513
+        },
+        {
+          "ticker": "CAT",
+          "name": "Caterpillar Inc.",
+          "sector": "Industrials & Energy",
+          "score": 0.507
+        }
+      ]
+    },
+    {
+      "ticker": "XOM",
+      "cik": "0000034088",
+      "name": "Exxon Mobil Corp.",
+      "sec_entity_name": "Exxon Mobil Corporation",
+      "sector": "Industrials & Energy",
+      "last_period": "2026-Q1",
+      "last_period_end": "2026-03-31",
+      "last_filed": "2026-05-04",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": true,
+      "revenue_ttm": 334246000000.0,
+      "operating_income_ttm": 36635000000.0,
+      "net_income_ttm": 25314000000.0,
+      "ocf_ttm": 47722000000.0,
+      "fcf_ttm": 18792000000.0,
+      "op_margin": 10.96,
+      "net_margin": 7.57,
+      "fcf_margin": 5.62,
+      "roe": 9.66,
+      "rev_growth_yoy": -4.4,
+      "debt_to_equity": 0.13,
+      "cash_to_debt": 0.25,
+      "assets": 464410000000.0,
+      "equity": 254381000000.0,
+      "cash": 8435000000.0,
+      "long_term_debt": 33130000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0000034088",
+      "peers": [
+        {
+          "ticker": "WMT",
+          "name": "Walmart Inc.",
+          "sector": "Consumer & Retail",
+          "score": 0.93
+        },
+        {
+          "ticker": "UNH",
+          "name": "UnitedHealth Group Inc.",
+          "sector": "Healthcare",
+          "score": 0.919
+        },
+        {
+          "ticker": "PG",
+          "name": "Procter & Gamble Co.",
+          "sector": "Consumer & Retail",
+          "score": 0.912
+        }
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "cik": "0000093410",
+      "name": "Chevron Corp.",
+      "sec_entity_name": "Chevron Corp",
+      "sector": "Industrials & Energy",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-30",
+      "last_filed": "2026-11-05",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": true,
+      "revenue_ttm": 225779000000.0,
+      "operating_income_ttm": 38854000000.0,
+      "net_income_ttm": 26976000000.0,
+      "ocf_ttm": 51950000000.0,
+      "fcf_ttm": 34074000000.0,
+      "op_margin": 17.21,
+      "net_margin": 11.95,
+      "fcf_margin": 15.09,
+      "roe": 13.84,
+      "rev_growth_yoy": 20.75,
+      "debt_to_equity": null,
+      "cash_to_debt": null,
+      "assets": 333786000000.0,
+      "equity": 194327000000.0,
+      "cash": null,
+      "long_term_debt": null,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0000093410",
+      "peers": [
+        {
+          "ticker": "UNH",
+          "name": "UnitedHealth Group Inc.",
+          "sector": "Healthcare",
+          "score": 0.838
+        },
+        {
+          "ticker": "COST",
+          "name": "Costco Wholesale Corp.",
+          "sector": "Consumer & Retail",
+          "score": 0.836
+        },
+        {
+          "ticker": "WMT",
+          "name": "Walmart Inc.",
+          "sector": "Consumer & Retail",
+          "score": 0.824
+        }
+      ]
+    },
+    {
+      "ticker": "V",
+      "cik": "0001403161",
+      "name": "Visa Inc.",
+      "sec_entity_name": "VISA INC.",
+      "sector": "Payments & FinTech",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-30",
+      "last_filed": "2026-11-05",
+      "last_form": "10-K",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 45903000000.0,
+      "operating_income_ttm": 28110000000.0,
+      "net_income_ttm": 23504000000.0,
+      "ocf_ttm": 23728000000.0,
+      "fcf_ttm": 22057000000.0,
+      "op_margin": 61.24,
+      "net_margin": 51.2,
+      "fcf_margin": 48.05,
+      "roe": 63.51,
+      "rev_growth_yoy": 14.76,
+      "debt_to_equity": 0.54,
+      "cash_to_debt": 0.67,
+      "assets": 94360000000.0,
+      "equity": 36111000000.0,
+      "cash": 12938000000.0,
+      "long_term_debt": 19355000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0001403161",
+      "peers": [
+        {
+          "ticker": "NVDA",
+          "name": "NVIDIA Corp.",
+          "sector": "Technology",
+          "score": 0.661
+        },
+        {
+          "ticker": "MSFT",
+          "name": "Microsoft Corp.",
+          "sector": "Technology",
+          "score": 0.627
+        },
+        {
+          "ticker": "MA",
+          "name": "Mastercard Inc.",
+          "sector": "Payments & FinTech",
+          "score": 0.55
+        }
+      ]
+    },
+    {
+      "ticker": "MA",
+      "cik": "0001141391",
+      "name": "Mastercard Inc.",
+      "sec_entity_name": "Mastercard Incorporated",
+      "sector": "Payments & FinTech",
+      "last_period": "2026-Q3",
+      "last_period_end": "2026-09-30",
+      "last_filed": "2026-10-29",
+      "last_form": "10-Q",
+      "ttm_basis": "4Q",
+      "roe_basis": "avg_equity",
+      "operating_income_proxy": false,
+      "revenue_ttm": 36288000000.0,
+      "operating_income_ttm": 21266000000.0,
+      "net_income_ttm": 16958000000.0,
+      "ocf_ttm": 16861000000.0,
+      "fcf_ttm": 16082000000.0,
+      "op_margin": 58.6,
+      "net_margin": 46.73,
+      "fcf_margin": 44.32,
+      "roe": 231.16,
+      "rev_growth_yoy": 15.3,
+      "debt_to_equity": 3.29,
+      "cash_to_debt": 0.46,
+      "assets": 58149000000.0,
+      "equity": 6753000000.0,
+      "cash": 10147000000.0,
+      "long_term_debt": 22189000000.0,
+      "sec_url": "https://www.sec.gov/edgar/browse/?CIK=0001141391",
+      "peers": [
+        {
+          "ticker": "AAPL",
+          "name": "Apple Inc.",
+          "sector": "Technology",
+          "score": 0.74
+        },
+        {
+          "ticker": "LLY",
+          "name": "Eli Lilly and Co.",
+          "sector": "Healthcare",
+          "score": 0.62
+        },
+        {
+          "ticker": "V",
+          "name": "Visa Inc.",
+          "sector": "Payments & FinTech",
+          "score": 0.55
+        }
+      ]
+    }
+  ]
+}
